@@ -400,6 +400,7 @@ GameObject:
   - component: {fileID: 2135129997733559504}
   - component: {fileID: 8237386675303198332}
   - component: {fileID: 3693173321613833685}
+  - component: {fileID: 2779408495123604513}
   m_Layer: 5
   m_Name: ButtonSalir
   m_TagString: Untagged
@@ -533,6 +534,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d65b087f25b196e41b148a384ab78b7d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuPrincipal
+--- !u!114 &2779408495123604513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 538275926034438772}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48691e9294c20e48986e2f6dca88b32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonSfxTech
+  clickSfx: 2
+  playHover: 1
 --- !u!1 &636824309272639685
 GameObject:
   m_ObjectHideFlags: 0
@@ -2214,6 +2229,7 @@ GameObject:
   - component: {fileID: 3246311181809556729}
   - component: {fileID: 1849741821438472364}
   - component: {fileID: 2736264304810732913}
+  - component: {fileID: 1293995416553037718}
   m_Layer: 5
   m_Name: Button Volver
   m_TagString: Untagged
@@ -2347,6 +2363,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+--- !u!114 &1293995416553037718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2025744500296991315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48691e9294c20e48986e2f6dca88b32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonSfxTech
+  clickSfx: 2
+  playHover: 1
 --- !u!1 &2092026812437131144
 GameObject:
   m_ObjectHideFlags: 0
@@ -2694,6 +2724,7 @@ GameObject:
   - component: {fileID: 2348383583479610535}
   - component: {fileID: 6988527129251659657}
   - component: {fileID: 3144752693120612926}
+  - component: {fileID: 2584357922958477462}
   m_Layer: 5
   m_Name: ButtonOpciones
   m_TagString: Untagged
@@ -2815,6 +2846,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2584357922958477462
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2760217559864177925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48691e9294c20e48986e2f6dca88b32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonSfxTech
+  clickSfx: 2
+  playHover: 1
 --- !u!1 &3040648685528445809
 GameObject:
   m_ObjectHideFlags: 0
@@ -4560,6 +4605,7 @@ GameObject:
   - component: {fileID: 3823439825831330600}
   - component: {fileID: 3846300283359342373}
   - component: {fileID: 6983404941532433853}
+  - component: {fileID: 393634743000072721}
   m_Layer: 5
   m_Name: ButtonMenu
   m_TagString: Untagged
@@ -4669,6 +4715,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &393634743000072721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4984975528177896767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48691e9294c20e48986e2f6dca88b32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonSfxTech
+  clickSfx: 2
+  playHover: 1
 --- !u!1 &5129554112107118183
 GameObject:
   m_ObjectHideFlags: 0
@@ -4756,6 +4816,7 @@ GameObject:
   - component: {fileID: 6531650559489385377}
   - component: {fileID: 3067612016231378293}
   - component: {fileID: 5389522797479893310}
+  - component: {fileID: 7651414230740292635}
   m_Layer: 5
   m_Name: ButtonResume
   m_TagString: Untagged
@@ -4877,6 +4938,20 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &7651414230740292635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5149826219315564815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48691e9294c20e48986e2f6dca88b32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonSfxTech
+  clickSfx: 2
+  playHover: 1
 --- !u!1 &5162153773083320824
 GameObject:
   m_ObjectHideFlags: 0
@@ -5001,6 +5076,7 @@ GameObject:
   - component: {fileID: 8327400416044088474}
   - component: {fileID: 6818753462571447707}
   - component: {fileID: 4385627352865387971}
+  - component: {fileID: 5563154245989282989}
   m_Layer: 5
   m_Name: Button Guardar
   m_TagString: Untagged
@@ -5134,6 +5210,20 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &5563154245989282989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5459616831647731425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d48691e9294c20e48986e2f6dca88b32, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UiButtonSfxTech
+  clickSfx: 2
+  playHover: 1
 --- !u!1 &5524204181181728712
 GameObject:
   m_ObjectHideFlags: 0
