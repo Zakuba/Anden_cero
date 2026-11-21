@@ -18,7 +18,6 @@ public class VideoSettingsUI : MonoBehaviour
 
     [Header("Referencias de UI - Audio")]
     [SerializeField] private Slider masterVolumeSlider;
-    [SerializeField] private Toggle muteMusicToggle;
 
     [Header("Post-Processing (URP)")]
     [SerializeField] private Volume globalVolume;
@@ -27,6 +26,10 @@ public class VideoSettingsUI : MonoBehaviour
     [Header("Referencias de UI - Rendimiento y Red")]
     [SerializeField] private Toggle fpsToggle;
     [SerializeField] private Toggle pingToggle;
+
+    [Header("Botón Guardar")]
+    [Tooltip("CanvasGroup del botón Guardar. Se muestra solo si hay cambios sin guardar.")]
+    [SerializeField] private CanvasGroup saveButtonGroup;
 
     private Resolution[] availableResolutions;
     private List<Resolution> filteredResolutions;
@@ -52,7 +55,11 @@ public class VideoSettingsUI : MonoBehaviour
         SetupAudioSlider();
 
         // Respaldo inicial: lo que hay al arrancar cuenta como "último estado guardado".
+        // También deja oculto el botón Guardar.
         CaptureSavedState();
+
+        // Al final, para que la carga inicial de valores no cuente como cambio.
+        HookSaveButtonTracking();
     }
 
     // ------------------------------------------------------------------
@@ -62,7 +69,8 @@ public class VideoSettingsUI : MonoBehaviour
     /// <summary>Se conecta al botón Guardar.</summary>
     public void saveData()
     {
-        // Lo que se ve ahora pasa a ser el nuevo "último estado guardado".
+        // Lo que se ve ahora pasa a ser el nuevo "último estado guardado"
+        // (y por eso el botón Guardar se oculta de nuevo).
         CaptureSavedState();
 
         if (SettingsManager.Instance != null)
@@ -90,6 +98,8 @@ public class VideoSettingsUI : MonoBehaviour
         savedMasterVolume = masterVolumeSlider.value;
         savedShowFPS = fpsToggle.isOn;
         savedShowPing = pingToggle.isOn;
+
+        RefreshSaveButton();
     }
 
     private void RestoreSavedState()
@@ -139,6 +149,49 @@ public class VideoSettingsUI : MonoBehaviour
         pingToggle.SetIsOnWithoutNotify(savedShowPing);
         SetShowFPS(savedShowFPS);
         SetShowPing(savedShowPing);
+
+        // Los SetValueWithoutNotify no disparan eventos: se refresca a mano.
+        RefreshSaveButton();
+    }
+
+    // ------------------------------------------------------------------
+    //  BOTÓN GUARDAR (visible solo si hay cambios sin guardar)
+    // ------------------------------------------------------------------
+
+    private void HookSaveButtonTracking()
+    {
+        fullscreenToggle.onValueChanged.AddListener(_ => RefreshSaveButton());
+        resolutionDropdown.onValueChanged.AddListener(_ => RefreshSaveButton());
+        qualityDropdown.onValueChanged.AddListener(_ => RefreshSaveButton());
+        brightnessSlider.onValueChanged.AddListener(_ => RefreshSaveButton());
+        contrastSlider.onValueChanged.AddListener(_ => RefreshSaveButton());
+        masterVolumeSlider.onValueChanged.AddListener(_ => RefreshSaveButton());
+        fpsToggle.onValueChanged.AddListener(_ => RefreshSaveButton());
+        pingToggle.onValueChanged.AddListener(_ => RefreshSaveButton());
+    }
+
+    // Compara los controles contra el último estado guardado: si el jugador
+    // cambia algo y lo deja como estaba, el botón vuelve a ocultarse.
+    private bool HasUnsavedChanges()
+    {
+        return fullscreenToggle.isOn != savedFullscreen
+            || resolutionDropdown.value != savedResolutionIndex
+            || qualityDropdown.value != savedQualityIndex
+            || !Mathf.Approximately(brightnessSlider.value, savedBrightness)
+            || !Mathf.Approximately(contrastSlider.value, savedContrast)
+            || !Mathf.Approximately(masterVolumeSlider.value, savedMasterVolume)
+            || fpsToggle.isOn != savedShowFPS
+            || pingToggle.isOn != savedShowPing;
+    }
+
+    private void RefreshSaveButton()
+    {
+        if (saveButtonGroup == null) return;
+
+        bool dirty = HasUnsavedChanges();
+        saveButtonGroup.alpha = dirty ? 1f : 0f;
+        saveButtonGroup.interactable = dirty;
+        saveButtonGroup.blocksRaycasts = dirty;   // invisible y sin clics
     }
 
     // ------------------------------------------------------------------
@@ -221,25 +274,6 @@ public class VideoSettingsUI : MonoBehaviour
             SettingsManager.Instance.currentSettings.masterVolume = value;
     }
 
-    
-
-    private void SetupMusicToggle()
-    {
-        bool muted = SettingsManager.Instance != null
-            && SettingsManager.Instance.currentSettings.musicMuted;
-
-        muteMusicToggle.SetIsOnWithoutNotify(muted);
-        muteMusicToggle.onValueChanged.AddListener(SetMusicMuted);
-    }
-
-    public void SetMusicMuted(bool muted)
-    {
-        if (AudioManager.Instance != null)
-            AudioManager.Instance.SetMusicMuted(muted);
-
-        if (SettingsManager.Instance != null)
-            SettingsManager.Instance.currentSettings.musicMuted = muted;
-    }
     // ------------------------------------------------------------------
     //  CALIDAD
     // ------------------------------------------------------------------

@@ -59,14 +59,6 @@ public class AudioManager : MonoBehaviour
         foreach (var e in sfxEntries) sfxLookup[e.id] = e;
     }
 
-    private void Start()
-    {
-        if (Instance != this) return;
-
-        bool hasSettings = SettingsManager.Instance != null;
-        SetMasterVolume(hasSettings ? SettingsManager.Instance.currentSettings.masterVolume : 1f);
-        SetMusicMuted(hasSettings && SettingsManager.Instance.currentSettings.musicMuted);
-    }
 
     // ---------------- Música ----------------
     public void PlayMusic(AudioClip clip)
@@ -94,8 +86,6 @@ public class AudioManager : MonoBehaviour
     // ---------------- Volumen / mute ----------------
     public void SetMasterVolume(float value) => AudioListener.volume = Mathf.Clamp01(value);
 
-    // "mute" deja la fuente reproduciendo: al reactivar, la música sigue donde iba
-    public void SetMusicMuted(bool muted) => musicSource.mute = muted;
 
     // ---------------- SFX ----------------
     public void PlaySfx(SfxId id) => PlaySfxInternal(id, Vector3.zero, false);                 // UI, 2D

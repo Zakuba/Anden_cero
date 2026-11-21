@@ -7,12 +7,14 @@ public class PauseManager : MonoBehaviour
     [SerializeField] private GameObject pauseMenuCanvas; // El Canvas contenedor de la pausa
     [SerializeField] private GameObject pausePanel;      // El panel con los botones principales
     [SerializeField] private GameObject optionsPanel;    // El panel de opciones
-
+    [SerializeField] private VideoSettingsUI videoSettingsUI;
+    
     private bool isPaused = false;
     private bool wasMatchRunning = false;
 
     public static bool IsGamePaused => _instance != null && _instance.isPaused;
     private static PauseManager _instance;
+
 
     private void Awake()
     {
@@ -37,7 +39,6 @@ public class PauseManager : MonoBehaviour
 
     private void Update()
     {
-
         // 1. Verificamos si la partida ya dio inicio (si el MatchManager existe y la partida corre)
         bool matchRunning = MatchManager.Instance == null || MatchManager.Instance.IsMatchRunning;
 
@@ -61,7 +62,7 @@ public class PauseManager : MonoBehaviour
             {
                 if (optionsPanel != null && optionsPanel.activeSelf)
                 {
-                    CerrarOpcionesEnPausa();
+                    //CloseOptions(); Por el momento es mejor que el boton escape no deje salir de las opciones.
                 }
                 else
                 {
@@ -94,10 +95,12 @@ public class PauseManager : MonoBehaviour
         Time.timeScale = 1f; // Reanuda la partida
 
         if (pauseMenuCanvas != null) pauseMenuCanvas.SetActive(false);
+    }
 
-        // Ocultar y bloquear el cursor de nuevo para jugar en tercera persona
-        //Cursor.lockState = CursorLockMode.Locked;
-        //Cursor.visible = false;
+    public void CloseOptions()
+    {
+        videoSettingsUI.volverAlMenuSinGuardar();
+        optionsPanel.SetActive(false);
     }
 
     public void AbrirOpcionesDesdePausa()

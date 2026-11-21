@@ -707,7 +707,7 @@ MonoBehaviour:
   globalVolume: {fileID: 0}
   fpsToggle: {fileID: 2441781187503744354}
   pingToggle: {fileID: 5382299962974975721}
-  mainAudioMixer: {fileID: 24100000, guid: dc787ea2a6887f34c9810868310e6a6c, type: 2}
+  saveButtonGroup: {fileID: 4385627352865387971}
 --- !u!1 &695285582548774040
 GameObject:
   m_ObjectHideFlags: 0
@@ -5000,6 +5000,7 @@ GameObject:
   - component: {fileID: 2171463782936653741}
   - component: {fileID: 8327400416044088474}
   - component: {fileID: 6818753462571447707}
+  - component: {fileID: 4385627352865387971}
   m_Layer: 5
   m_Name: Button Guardar
   m_TagString: Untagged
@@ -5121,6 +5122,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!225 &4385627352865387971
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5459616831647731425}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &5524204181181728712
 GameObject:
   m_ObjectHideFlags: 0
@@ -7305,6 +7318,7 @@ MonoBehaviour:
   pauseMenuCanvas: {fileID: 648019809065619343}
   pausePanel: {fileID: 1870364589147776350}
   optionsPanel: {fileID: 9219789137823856676}
+  videoSettingsUI: {fileID: 0}
 --- !u!1 &7921353784816085641
 GameObject:
   m_ObjectHideFlags: 0

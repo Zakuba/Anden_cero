@@ -26,19 +26,28 @@ public class SettingsManager : MonoBehaviour
 
     public void LoadSettings()
     {
+        currentSettings = null;
+
         if (File.Exists(savePath))
         {
-            string json = File.ReadAllText(savePath);
-            currentSettings = JsonUtility.FromJson<GameSettings>(json);
-            Debug.Log("Opciones cargadas desde: " + savePath);
+            try
+            {
+                currentSettings = JsonUtility.FromJson<GameSettings>(File.ReadAllText(savePath));
+                Debug.Log("Opciones cargadas desde: " + savePath);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogWarning("settings.json ilegible, se usan valores por defecto: " + e.Message);
+            }
         }
         else
         {
-            currentSettings = new GameSettings();
             Debug.Log("No se encontraron opciones. Cargando valores por defecto.");
         }
 
-            AudioListener.volume = currentSettings.masterVolume; 
+        if (currentSettings == null) currentSettings = new GameSettings();
+
+        AudioListener.volume = currentSettings.masterVolume;
     }
 
     public void SaveSettings()
