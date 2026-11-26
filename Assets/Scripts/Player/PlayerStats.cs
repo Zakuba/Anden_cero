@@ -74,8 +74,6 @@ public class PlayerStats : NetworkBehaviour
     private void ActivatePowerUp(PowerUpType type)
     {
         activePowerUp.Value = type;
-        if (AudioManager.Instance != null)
-        AudioManager.Instance.PlaySfx(SfxId.PowerUpPickup);
 
         if (activeTimerRoutine != null)
         {
@@ -94,6 +92,12 @@ public class PlayerStats : NetworkBehaviour
     {
         Debug.Log($"[PlayerStats] Power-up activo cambió de {previous} a {current}");
         UpdateEscudoVisual(current);
+
+            // Sonido: solo lo escucha el dueño de este jugador, y solo al recoger
+        if (IsOwner && current != PowerUpType.Ninguno && AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySfx(SfxId.PowerUpPickup);
+        }
 
         // USAMOS EL SINGLETON AQUÍ
         if (IsOwner && PowerUpUI.Instance != null)

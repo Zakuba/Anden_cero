@@ -275,8 +275,16 @@ public class DroneShooterAI : NetworkBehaviour
         NetworkObject projNetObj = proj.GetComponent<NetworkObject>();
         projNetObj.Spawn(); // Sincroniza la bala en la red
         if (AudioManager.Instance != null)
-        AudioManager.Instance.PlaySfxAt(SfxId.Shot,firePoint.position);
+        PlayShootSfxClientRpc(firePoint.position);
     }
+
+    [ClientRpc]
+    private void PlayShootSfxClientRpc(Vector3 pos)
+    {
+        if (AudioManager.Instance != null)
+        AudioManager.Instance.PlaySfxAt(SfxId.Shot, pos);
+    }
+
 
     private void RotateTowardsTarget()
     {

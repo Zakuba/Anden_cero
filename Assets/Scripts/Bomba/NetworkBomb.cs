@@ -85,7 +85,7 @@ public class NetworkBomb : NetworkBehaviour
         yield return new WaitForSeconds(bombTimer);
 
         if (AudioManager.Instance != null)
-        AudioManager.Instance.PlaySfxAt(SfxId.Explosion, pos);
+        PlayExplosionSfxClientRpc(pos);
 
         // 1. Calcula la expansión usando las alturas puras del suelo
         List<Vector3> affectedCells = CalculateExplosionCells(transform.position);
@@ -104,6 +104,14 @@ public class NetworkBomb : NetworkBehaviour
             NetworkObject.Despawn();
         }
     }
+
+        [ClientRpc]
+    private void PlayExplosionSfxClientRpc(Vector3 pos)
+    {
+        if (AudioManager.Instance != null)
+        AudioManager.Instance.PlaySfxAt(SfxId.Explosion, pos);
+    }
+
 
     private List<Vector3> CalculateExplosionCells(Vector3 center)
     {

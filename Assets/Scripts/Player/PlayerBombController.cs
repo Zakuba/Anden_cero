@@ -245,8 +245,7 @@ public class PlayerBombController : NetworkBehaviour
                     CalculateExplosionCells(finalPos, attackerId);
 
                 SpawnVfxClientRpc(affectedCells.ToArray(), attackerId);
-                if (AudioManager.Instance != null)
-                AudioManager.Instance.PlaySfxAt(SfxId.Explosion, finalPos);
+                PlayExplosionSfxClientRpc(finalPos);      // reemplaza el if + PlaySfxAt
 
                 yield return new WaitForSeconds(0.05f);
 
@@ -265,6 +264,13 @@ public class PlayerBombController : NetworkBehaviour
 
             UpdateBombCountClientRpc(activeBombs);
         }
+    }
+
+    [ClientRpc]
+    private void PlayExplosionSfxClientRpc(Vector3 pos)
+    {
+        if (AudioManager.Instance != null)
+        AudioManager.Instance.PlaySfxAt(SfxId.Explosion, pos);
     }
 
     private List<Vector3> CalculateExplosionCells(

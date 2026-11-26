@@ -201,7 +201,7 @@ if (attackerClientId != 999999 &&
         hasTakenDamageThisMatch = true;
 
         currentLives.Value--;
-        if (AudioManager.Instance != null) AudioManager.Instance.PlaySfx(SfxId.PlayerHit);
+        PlayHitSfxOwnerRpc();
 
         Debug.Log($"[DobleKill-Debug] {gameObject.name} recibió daño de ClientId: {attackerClientId}. Vidas restantes: {currentLives.Value}");
 
@@ -253,6 +253,13 @@ if (attackerClientId != 999999 &&
         {
             StartCoroutine(StunRoutine());
         }
+    }
+
+    [Rpc(SendTo.Owner)]
+    private void PlayHitSfxOwnerRpc()
+    {
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySfx(SfxId.PlayerHit);
     }
 
     [ClientRpc]

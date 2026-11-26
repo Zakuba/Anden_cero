@@ -13,7 +13,6 @@ public class AudioControllerGame : MonoBehaviour
         PlaySalaDeEsperaMusic();
     }
 
-    // Update is called once per frame
     void Awake()
     {
         PlaySalaDeEsperaMusic();
